@@ -1,0 +1,75 @@
+/* Mobile-first polish & safe-area support for iOS & Android */
+
+html, body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+.mobile-header {
+  padding-top: calc(12px + env(safe-area-inset-top, 0px));
+}
+
+.bottom-nav {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.bnav-item {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 2px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.bnav-item .bnav-icon {
+  font-size: 19px;
+  line-height: 1.1;
+}
+
+.bnav-item.active {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .bottom-nav {
+    display: flex;
+  }
+  .view-container {
+    padding: 16px 14px calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+  .shortcut-hint {
+    display: none;
+  }
+  .option-item {
+    padding: 14px 14px;
+  }
+  .bank-grid {
+    grid-template-columns: 1fr;
+  }
+  .search-box {
+    width: 100%;
+  }
+  .toast-container {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    right: 14px;
+    left: 14px;
+  }
+}

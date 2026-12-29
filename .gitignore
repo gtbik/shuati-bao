@@ -1,0 +1,8 @@
+.DS_Store
+data/user-state.json
+build/
+刷题宝.app/
+刷题宝-android.apk
+*.idsig
+*.ipa
+mobile/android/*.keystore

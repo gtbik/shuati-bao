@@ -1,0 +1,15 @@
+{
+  "name": "shuati-bao",
+  "version": "1.0.0",
+  "description": "刷题宝 - 简洁易用的专业刷题软件，支持本地导入与联网检索题库（软考、公考、法考等）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build:app": "bash desktop/build-app.sh",
+    "build:android": "bash mobile/android/build-apk.sh",
+    "build:ios-sync": "bash mobile/ios/sync-www.sh"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

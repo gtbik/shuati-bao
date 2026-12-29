@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-font="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="刷题宝" />
+  <title>刷题宝</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/mobile.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">刷</div>
+        <div class="brand-text">
+          <div class="brand-name">刷题宝</div>
+          <div class="brand-sub">软考 · 公考 · 法考 · 移动版</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="主导航">
+        <button class="nav-item active" data-view="home">
+          <span class="nav-icon">📚</span>
+          <span class="nav-label">我的题库</span>
+          <span class="nav-badge" id="badge-banks">0</span>
+        </button>
+        <button class="nav-item" data-view="online">
+          <span class="nav-icon">🌐</span>
+          <span class="nav-label">联网检索</span>
+        </button>
+        <button class="nav-item" data-view="import">
+          <span class="nav-icon">📥</span>
+          <span class="nav-label">导入题库</span>
+        </button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" data-view="wrong">
+          <span class="nav-icon">🎯</span>
+          <span class="nav-label">错题本</span>
+          <span class="nav-badge badge-danger" id="badge-wrong">0</span>
+        </button>
+        <button class="nav-item" data-view="favorites">
+          <span class="nav-icon">⭐</span>
+          <span class="nav-label">收藏夹</span>
+          <span class="nav-badge" id="badge-fav">0</span>
+        </button>
+        <button class="nav-item" data-view="stats">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">学习统计</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="pref-row">
+          <span class="pref-label">主题</span>
+          <div class="segmented" role="group" aria-label="界面主题">
+            <button class="seg-btn active" data-theme-set="light">浅色</button>
+            <button class="seg-btn" data-theme-set="paper">护眼</button>
+            <button class="seg-btn" data-theme-set="dark">深色</button>
+          </div>
+        </div>
+        <div class="pref-row">
+          <span class="pref-label">字号</span>
+          <div class="segmented" role="group" aria-label="阅读字号">
+            <button class="seg-btn" data-font-set="sm">小</button>
+            <button class="seg-btn active" data-font-set="md">中</button>
+            <button class="seg-btn" data-font-set="lg">大</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="mobile-header">
+        <button class="icon-btn" id="menu-toggle" aria-label="菜单">☰</button>
+        <span class="mobile-title">刷题宝</span>
+        <span class="mobile-spacer" style="width:34px;"></span>
+      </header>
+
+      <div class="view-container" id="view-root"></div>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Tab Bar -->
+  <nav class="bottom-nav" aria-label="底部导航">
+    <button class="bnav-item active" data-bnav="home">
+      <span class="bnav-icon">📚</span><span>题库</span>
+    </button>
+    <button class="bnav-item" data-bnav="online">
+      <span class="bnav-icon">🌐</span><span>联网</span>
+    </button>
+    <button class="bnav-item" data-bnav="import">
+      <span class="bnav-icon">📥</span><span>导入</span>
+    </button>
+    <button class="bnav-item" data-bnav="wrong">
+      <span class="bnav-icon">🎯</span><span>错题</span>
+    </button>
+    <button class="bnav-item" data-bnav="stats">
+      <span class="bnav-icon">📊</span><span>统计</span>
+    </button>
+  </nav>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal-card" id="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modal-title">预览</h3>
+        <button class="icon-btn" id="modal-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <script src="./js/mobile-bundle.js"></script>
+  <script>
+    // Wire bottom tab bar to sidebar nav items
+    document.querySelectorAll('[data-bnav]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const view = btn.dataset.bnav;
+        document.querySelector(`.nav-item[data-view="${view}"]`)?.click();
+        document.querySelectorAll('[data-bnav]').forEach((b) => b.classList.toggle('active', b.dataset.bnav === view));
+      });
+    });
+    document.querySelectorAll('.nav-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const view = btn.dataset.view;
+        document.querySelectorAll('[data-bnav]').forEach((b) => b.classList.toggle('active', b.dataset.bnav === view));
+      });
+    });
+  </script>
+</body>
+</html>

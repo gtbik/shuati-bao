@@ -1,0 +1,333 @@
+{
+  "id": "ruankao-architect",
+  "order": 1,
+  "title": "软考高级 · 系统架构设计师",
+  "category": "软考与IT",
+  "subtitle": "上午综合知识高频真题精选",
+  "description": "涵盖系统架构风格、质量属性与战术、23种设计模式、分布式与数据库、可靠性计算、操作系统、信息安全及法律法规等核心必考点。",
+  "tags": ["软考高级", "系统架构", "设计模式", "分布式", "可靠性"],
+  "source": "软考历年真题精选整理",
+  "builtin": true,
+  "questions": [
+    {
+      "id": "rk-arch-01",
+      "type": "single",
+      "stem": "某计算机系统由两个可靠性均为 0.9 的部件并联构成子系统 A，再与一个可靠性为 0.8 的部件 B 串联构成整个系统。则该系统的总可靠性为（ ）。",
+      "options": [
+        { "key": "A", "text": "0.720" },
+        { "key": "B", "text": "0.792" },
+        { "key": "C", "text": "0.810" },
+        { "key": "D", "text": "0.990" }
+      ],
+      "answer": ["B"],
+      "explanation": "并联子系统 A 的可靠性 R_A = 1 - (1 - 0.9) × (1 - 0.9) = 1 - 0.01 = 0.99。再与部件 B 串联，总可靠性 R = R_A × R_B = 0.99 × 0.8 = 0.792。",
+      "tag": "可靠性计算",
+      "difficulty": "简单",
+      "source": "软考系统架构设计师高频真题"
+    },
+    {
+      "id": "rk-arch-02",
+      "type": "single",
+      "stem": "在软件架构风格中，管道-过滤器（Pipe-and-Filter）风格属于（ ）。",
+      "options": [
+        { "key": "A", "text": "数据流风格" },
+        { "key": "B", "text": "调用/返回风格" },
+        { "key": "C", "text": "独立构件风格" },
+        { "key": "D", "text": "以数据为中心的仓库风格" }
+      ],
+      "answer": ["A"],
+      "explanation": "Garlan 和 Shaw 将软件架构风格分为五大类：数据流风格（批处理序列、管道-过滤器）、调用/返回风格（主程序/子程序、面向对象、层次结构）、独立构件风格（进程通信、事件驱动）、虚拟机风格（解释器、基于规则的系统）以及仓库风格（数据库、黑板、超文本）。",
+      "tag": "架构风格",
+      "difficulty": "简单",
+      "source": "软考系统架构设计师真题"
+    },
+    {
+      "id": "rk-arch-03",
+      "type": "single",
+      "stem": "为了提高系统的可用性（Availability），架构师采用了心跳检测（Heartbeat）和主动冗余（Active Redundancy）机制。这两种机制在架构质量属性战术中分别属于（ ）。",
+      "options": [
+        { "key": "A", "text": "错误检测、错误恢复" },
+        { "key": "B", "text": "错误预防、错误恢复" },
+        { "key": "C", "text": "错误检测、错误预防" },
+        { "key": "D", "text": "资源需求控制、资源仲裁" }
+      ],
+      "answer": ["A"],
+      "explanation": "可用性战术分为三类：错误检测（Ping/Echo、心跳、异常）、错误恢复（表决、主动冗余、被动冗余、备件、检查点/回滚）、错误预防（从服务中删除、事务、进程监视器）。心跳用于错误检测，主动冗余用于错误恢复。",
+      "tag": "质量属性与战术",
+      "difficulty": "中等",
+      "source": "软考系统架构设计师真题"
+    },
+    {
+      "id": "rk-arch-04",
+      "type": "single",
+      "stem": "某系统需要在不修改现有类代码的前提下，动态地给一个对象添加一些额外的职责，且可以灵活地进行多重组合。最适合采用的设计模式是（ ）。",
+      "options": [
+        { "key": "A", "text": "适配器模式（Adapter）" },
+        { "key": "B", "text": "装饰器模式（Decorator）" },
+        { "key": "C", "text": "外观模式（Facade）" },
+        { "key": "D", "text": "享元模式（Flyweight）" }
+      ],
+      "answer": ["B"],
+      "explanation": "装饰器模式（Decorator）允许动态地给对象添加额外职责，比生成子类更为灵活，支持多层嵌套组合（如 Java I/O 流）。适配器用于接口转换，外观用于提供统一高层接口，享元用于共享细粒度对象以节省内存。",
+      "tag": "设计模式",
+      "difficulty": "简单",
+      "source": "软考系统架构设计师真题"
+    },
+    {
+      "id": "rk-arch-05",
+      "type": "single",
+      "stem": "在软件架构评估方法 ATAM（架构权衡分析方法）中，对系统多个质量属性同时产生影响的架构决策点被称为（ ）。",
+      "options": [
+        { "key": "A", "text": "敏感点（Sensitivity Point）" },
+        { "key": "B", "text": "权衡点（Tradeoff Point）" },
+        { "key": "C", "text": "风险点（Risk Point）" },
+        { "key": "D", "text": "非风险点（Non-Risk Point）" }
+      ],
+      "answer": ["B"],
+      "explanation": "敏感点是指为了实现某种特定质量属性，一个或多个构件所具有的特性；而权衡点是影响多个质量属性的特性，是多个质量属性的敏感点（例如加密强度提高会增强安全性，但会降低性能）。",
+      "tag": "架构评估",
+      "difficulty": "简单",
+      "source": "软考系统架构设计师真题"
+    },
+    {
+      "id": "rk-arch-06",
+      "type": "single",
+      "stem": "在分布式系统设计中，根据 CAP 定理，当网络分区（Partition Tolerance）发生时，系统必须在（ ）之间做出权衡。",
+      "options": [
+        { "key": "A", "text": "一致性（Consistency）与可用性（Availability）" },
+        { "key": "B", "text": "一致性（Consistency）与持久性（Durability）" },
+        { "key": "C", "text": "可用性（Availability）与原子性（Atomicity）" },
+        { "key": "D", "text": "隔离性（Isolation）与分区容错性（Partition Tolerance）" }
+      ],
+      "answer": ["A"],
+      "explanation": "CAP 定理指出，一个分布式系统不可能同时满足一致性（C）、可用性（A）和分区容错性（P）三者。由于网络分区在分布式环境中不可避免（P 必须保证），因此发生分区时只能在 CP（强一致，如 ZooKeeper/etcd）和 AP（高可用+最终一致，如 Eureka/Cassandra）之间权衡。",
+      "tag": "分布式系统",
+      "difficulty": "简单",
+      "source": "软考系统架构设计师真题"
+    },
+    {
+      "id": "rk-arch-07",
+      "type": "single",
+      "stem": "某文件系统的磁盘块大小为 4KB，磁盘总容量为 128GB。若采用位示图（Bitmap）法管理空闲磁盘块，字长为 32 位，则该位示图共需占用（ ）个字。",
+      "options": [
+        { "key": "A", "text": "1,048,576" },
+        { "key": "B", "text": "524,288" },
+        { "key": "C", "text": "2,097,152" },
+        { "key": "D", "text": "33,554,432" }
+      ],
+      "answer": ["A"],
+      "explanation": "磁盘总块数 = 128GB / 4KB = (128 × 1024 × 1024 KB) / 4KB = 32 × 1024 × 1024 = 2^25 = 33,554,432 块。位示图中每位对应 1 个磁盘块，字长为 32 位，则所需字数 = 2^25 / 32 = 2^20 = 1,048,576 个字。",
+      "tag": "操作系统",
+      "difficulty": "中等",
+      "source": "软考系统架构设计师真题"
+    },
+    {
+      "id": "rk-arch-08",
+      "type": "single",
+      "stem": "在关系数据库设计中，若关系模式 R 属于 2NF，且不存在任何非主属性对码的传递函数依赖，则 R 至少属于（ ）。",
+      "options": [
+        { "key": "A", "text": "1NF" },
+        { "key": "B", "text": "2NF" },
+        { "key": "C", "text": "3NF" },
+        { "key": "D", "text": "BCNF" }
+      ],
+      "answer": ["C"],
+      "explanation": "范式递进定义：1NF（属性不可再分）→ 2NF（消除非主属性对候选码的部分函数依赖）→ 3NF（消除非主属性对候选码的传递函数依赖）→ BCNF（消除主属性对候选码的部分和传递函数依赖，每个决定因素都包含码）。",
+      "tag": "数据库原理",
+      "difficulty": "简单",
+      "source": "软考系统架构设计师真题"
+    },
+    {
+      "id": "rk-arch-09",
+      "type": "single",
+      "stem": "关于数字签名（Digital Signature）的实现原理，以下说法正确的是（ ）。",
+      "options": [
+        { "key": "A", "text": "发送方用接收方的公钥对报文摘要进行加密生成签名" },
+        { "key": "B", "text": "发送方用自己的私钥对报文摘要进行加密生成签名" },
+        { "key": "C", "text": "接收方用自己的私钥验证数字签名的真伪" },
+        { "key": "D", "text": "数字签名主要解决数据在传输过程中的机密性问题" }
+      ],
+      "answer": ["B"],
+      "explanation": "数字签名的核心是“私钥签名、公钥验签”：发送方先用哈希算法计算报文摘要，再用发送方自己的私钥加密摘要生成签名；接收方用发送方的公钥解密签名并与本地重新计算的摘要比对。数字签名保证完整性、真实性和不可否认性，不直接提供机密性。",
+      "tag": "信息安全",
+      "difficulty": "简单",
+      "source": "软考系统架构设计师真题"
+    },
+    {
+      "id": "rk-arch-10",
+      "type": "single",
+      "stem": "在软件工程中，关于敏捷开发方法 Scrum 的描述，错误的是（ ）。",
+      "options": [
+        { "key": "A", "text": "Product Owner（产品负责人）负责维护产品待办列表（Product Backlog）并确定优先级" },
+        { "key": "B", "text": "Scrum Master 的主要职责是直接向开发团队分配每日具体编码任务" },
+        { "key": "C", "text": "每日站会（Daily Scrum）通常控制在 15 分钟以内，用于同步进展和识别障碍" },
+        { "key": "D", "text": "每个 Sprint 结束时都会召开评审会和回顾会，产出潜在可发布的产品增量" }
+      ],
+      "answer": ["B"],
+      "explanation": "Scrum 团队是自组织团队，任务由开发团队自主认领。Scrum Master 是服务型领导，负责确保团队理解和遵循 Scrum 实践、消除开发障碍，而不是像传统项目经理那样指挥分配编码任务。",
+      "tag": "软件工程与敏捷",
+      "difficulty": "简单",
+      "source": "软考系统架构设计师真题"
+    },
+    {
+      "id": "rk-arch-11",
+      "type": "single",
+      "stem": "在数据库并发控制中，事务 T1 读取了某数据项后，事务 T2 修改了该数据项并提交；随后 T1 再次读取该数据项时发现两次读取结果不一致。这种并发异常称为（ ）。",
+      "options": [
+        { "key": "A", "text": "脏读（Dirty Read）" },
+        { "key": "B", "text": "不可重复读（Non-repeatable Read）" },
+        { "key": "C", "text": "幻读（Phantom Read）" },
+        { "key": "D", "text": "丢失更新（Lost Update）" }
+      ],
+      "answer": ["B"],
+      "explanation": "脏读是读到了其他事务未提交的数据；不可重复读是同一事务内两次读取同一行数据结果不同（被其他已提交事务修改/删除）；幻读是同一事务内按相同条件两次查询结果集的行数不同（被其他已提交事务插入新行）。",
+      "tag": "数据库原理",
+      "difficulty": "简单",
+      "source": "软考系统架构设计师真题"
+    },
+    {
+      "id": "rk-arch-12",
+      "type": "single",
+      "stem": "在微服务架构中，为了防止某个下游服务响应过慢或故障导致调用方线程池耗尽进而引发整个系统雪崩，通常采用的容错模式是（ ）。",
+      "options": [
+        { "key": "A", "text": "CQRS 模式" },
+        { "key": "B", "text": "断路器模式（Circuit Breaker）" },
+        { "key": "C", "text": "事件溯源模式（Event Sourcing）" },
+        { "key": "D", "text": "绞杀者模式（Strangler Fig）" }
+      ],
+      "answer": ["B"],
+      "explanation": "断路器模式（熔断器）在检测到下游服务失败率超过阈值时自动“跳闸”（Open 状态），快速失败并返回降级结果，避免级联故障和雪崩效应；经过一段时间后进入半开状态（Half-Open）试探恢复。",
+      "tag": "云原生与微服务",
+      "difficulty": "简单",
+      "source": "软考系统架构设计师真题"
+    },
+    {
+      "id": "rk-arch-13",
+      "type": "single",
+      "stem": "某企业委托软件公司开发一套 ERP 系统，双方未在合同中约定软件著作权的归属。根据我国《计算机软件保护条例》，该软件的著作权归属于（ ）。",
+      "options": [
+        { "key": "A", "text": "委托方（该企业）" },
+        { "key": "B", "text": "受托方（软件公司）" },
+        { "key": "C", "text": "双方共同享有" },
+        { "key": "D", "text": "实际编写代码的程序员个人" }
+      ],
+      "answer": ["B"],
+      "explanation": "根据《计算机软件保护条例》第十一条：接受他人委托开发的软件，其著作权的归属由委托人与受托人签订书面合同约定；无书面合同或者合同未作明确约定的，其著作权由受托人享有。",
+      "tag": "知识产权与法规",
+      "difficulty": "简单",
+      "source": "软考高频法律法规真题"
+    },
+    {
+      "id": "rk-arch-14",
+      "type": "single",
+      "stem": "在高并发读写分离架构中，采用 Redis 作为 MySQL 缓存。当大量缓存 Key 在同一时刻同时过期失效，导致海量请求直接穿透到数据库引发宕机，这种现象称为（ ）。",
+      "options": [
+        { "key": "A", "text": "缓存穿透" },
+        { "key": "B", "text": "缓存击穿" },
+        { "key": "C", "text": "缓存雪崩" },
+        { "key": "D", "text": "缓存预热" }
+      ],
+      "answer": ["C"],
+      "explanation": "缓存穿透：查询缓存和数据库中都不存在的数据（可用布隆过滤器或缓存空值解决）；缓存击穿：单个热点 Key 过期瞬间大量并发请求打到 DB（可用互斥锁或逻辑过期）；缓存雪崩：大量 Key 同时过期或缓存节点宕机导致请求涌向 DB（可用随机过期时间+高可用集群）。",
+      "tag": "高并发架构",
+      "difficulty": "简单",
+      "source": "软考系统架构设计师真题"
+    },
+    {
+      "id": "rk-arch-15",
+      "type": "single",
+      "stem": "在 UML 2.0 图中，最适合用来描述对象之间随时间推移而发生的交互顺序以及消息传递时序的是（ ）。",
+      "options": [
+        { "key": "A", "text": "类图（Class Diagram）" },
+        { "key": "B", "text": "部署图（Deployment Diagram）" },
+        { "key": "C", "text": "顺序图（Sequence Diagram）" },
+        { "key": "D", "text": "构件图（Component Diagram）" }
+      ],
+      "answer": ["C"],
+      "explanation": "顺序图（时序图）是动态行为图，强调对象之间消息发送的时间顺序；类图、部署图、构件图均属于静态结构图。",
+      "tag": "面向对象与UML",
+      "difficulty": "简单",
+      "source": "软考系统架构设计师真题"
+    },
+    {
+      "id": "rk-arch-16",
+      "type": "single",
+      "stem": "某系统采用页式存储管理，逻辑地址长度为 32 位，页面大小为 4KB。若页表项大小为 4B，则采用单级页表时，一个进程的页表最多需要占用（ ）内存空间。",
+      "options": [
+        { "key": "A", "text": "1MB" },
+        { "key": "B", "text": "2MB" },
+        { "key": "C", "text": "4MB" },
+        { "key": "D", "text": "8MB" }
+      ],
+      "answer": ["C"],
+      "explanation": "逻辑地址空间为 2^32 B = 4GB，页面大小为 4KB = 2^12 B，因此最多有 2^32 / 2^12 = 2^20（1M）个页面。每个页表项占 4B，故单级页表最大占用 1M × 4B = 4MB。",
+      "tag": "操作系统",
+      "difficulty": "中等",
+      "source": "软考系统架构设计师真题"
+    },
+    {
+      "id": "rk-arch-17",
+      "type": "single",
+      "stem": "在软件设计模式中，某事件发布中心维护一组订阅者列表，当核心业务状态发生变化时自动通知所有已注册的订阅者更新自身状态。该模式属于（ ）。",
+      "options": [
+        { "key": "A", "text": "行为型 — 观察者模式（Observer）" },
+        { "key": "B", "text": "结构型 — 代理模式（Proxy）" },
+        { "key": "C", "text": "行为型 — 策略模式（Strategy）" },
+        { "key": "D", "text": "创建型 — 原型模式（Prototype）" }
+      ],
+      "answer": ["A"],
+      "explanation": "观察者模式（Observer，又称发布-订阅模式）属于行为型设计模式，定义对象间的一对多依赖关系，当一个对象状态改变时，所有依赖它的对象都会收到通知并自动更新。",
+      "tag": "设计模式",
+      "difficulty": "简单",
+      "source": "软考系统架构设计师真题"
+    },
+    {
+      "id": "rk-arch-18",
+      "type": "single",
+      "stem": "在领域驱动设计（DDD）中，既没有唯一标识（ID），又具有不可变性（Immutable），仅通过属性值来判断相等性的领域对象称为（ ）。",
+      "options": [
+        { "key": "A", "text": "实体（Entity）" },
+        { "key": "B", "text": "值对象（Value Object）" },
+        { "key": "C", "text": "聚合根（Aggregate Root）" },
+        { "key": "D", "text": "领域服务（Domain Service）" }
+      ],
+      "answer": ["B"],
+      "explanation": "在 DDD 中，实体（Entity）拥有唯一标识且有生命周期；值对象（Value Object）没有唯一标识、不可变，仅通过其属性值的组合来度量相等性（如地址、金额、坐标）。",
+      "tag": "领域驱动设计",
+      "difficulty": "中等",
+      "source": "软考系统架构设计师近年高频真题"
+    },
+    {
+      "id": "rk-arch-19",
+      "type": "single",
+      "stem": "关于对称加密算法与非对称加密算法的特点，下列说法正确的是（ ）。",
+      "options": [
+        { "key": "A", "text": "RSA 属于对称加密算法，加解密速度极快" },
+        { "key": "B", "text": "AES 属于非对称加密算法，适合用于密钥交换" },
+        { "key": "C", "text": "HTTPS 握手阶段通常结合非对称加密交换会话密钥，数据传输阶段采用对称加密" },
+        { "key": "D", "text": "SHA-256 是一种可逆的对称加密算法" }
+      ],
+      "answer": ["C"],
+      "explanation": "AES、DES、SM4 属于对称加密，速度快；RSA、ECC、SM2 属于非对称加密，适合密钥协商和数字签名；SHA-256 是不可逆的哈希摘要算法。HTTPS 结合了两者优势：握手时通过非对称加密安全协商对称会话密钥，后续业务数据用对称加密传输。",
+      "tag": "信息安全",
+      "difficulty": "简单",
+      "source": "软考系统架构设计师真题"
+    },
+    {
+      "id": "rk-arch-20",
+      "type": "single",
+      "stem": "某项目活动网络图中，关键路径由活动 A(4天) → B(6天) → D(5天) 组成，另一条并行路径为 A(4天) → C(7天) → E(2天)。则活动 C 的总浮动时间（总时差）为（ ）天。",
+      "options": [
+        { "key": "A", "text": "0" },
+        { "key": "B", "text": "1" },
+        { "key": "C", "text": "2" },
+        { "key": "D", "text": "3" }
+      ],
+      "answer": ["C"],
+      "explanation": "关键路径总工期 = 4 + 6 + 5 = 15 天。经过活动 C 的路径总工期 = 4 + 7 + 2 = 13 天。因此活动 C 所在非关键路径的总时差 = 15 - 13 = 2 天。",
+      "tag": "项目管理与运筹",
+      "difficulty": "中等",
+      "source": "软考高频计算题"
+    }
+  ]
+}

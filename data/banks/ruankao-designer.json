@@ -1,0 +1,269 @@
+{
+  "id": "ruankao-designer",
+  "order": 2,
+  "title": "软考中级 · 软件设计师",
+  "category": "软考与IT",
+  "subtitle": "数据结构、网络、编译与面向对象核心真题",
+  "description": "精选软考中级软件设计师上午综合知识核心考点：数据结构与算法复杂度、计算机网络与子网划分、编译原理、SQL 与关系代数、面向对象编程。",
+  "tags": ["软考中级", "数据结构", "计算机网络", "编译原理", "SQL"],
+  "source": "软考软件设计师历年真题整理",
+  "builtin": true,
+  "questions": [
+    {
+      "id": "rk-des-01",
+      "type": "single",
+      "stem": "对 n 个元素进行快速排序，在最坏情况下的时间复杂度和平均情况下的时间复杂度分别是（ ）。",
+      "options": [
+        { "key": "A", "text": "O(n log n) 和 O(n log n)" },
+        { "key": "B", "text": "O(n²) 和 O(n log n)" },
+        { "key": "C", "text": "O(n²) 和 O(n²)" },
+        { "key": "D", "text": "O(n log n) 和 O(n)" }
+      ],
+      "answer": ["B"],
+      "explanation": "快速排序在每次划分极度不平衡（如输入已有序且选首元素为枢轴）时退化为 O(n²)，而在平均情况下时间复杂度为 O(n log n)，是不稳定的原地排序算法。",
+      "tag": "数据结构与算法",
+      "difficulty": "简单",
+      "source": "软考软件设计师真题"
+    },
+    {
+      "id": "rk-des-02",
+      "type": "single",
+      "stem": "一棵完全二叉树共有 100 个结点，则该二叉树中叶子结点的个数为（ ）。",
+      "options": [
+        { "key": "A", "text": "49" },
+        { "key": "B", "text": "50" },
+        { "key": "C", "text": "51" },
+        { "key": "D", "text": "52" }
+      ],
+      "answer": ["B"],
+      "explanation": "在完全二叉树中，叶子结点数 n0 = ceil(n / 2)。当总结点数 n = 100 时，n0 = 100 / 2 = 50（也可以通过 n0 = n2 + 1 且 n1 = 1 推导：2n0 + 1 - 1 = 100 => n0 = 50）。",
+      "tag": "数据结构与算法",
+      "difficulty": "简单",
+      "source": "软考软件设计师真题"
+    },
+    {
+      "id": "rk-des-03",
+      "type": "single",
+      "stem": "某企业获得了一个 C 类网络地址 192.168.10.0/24，现需要将其划分为 6 个子网，每个子网至少容纳 25 台主机。则应选用的子网掩码是（ ）。",
+      "options": [
+        { "key": "A", "text": "255.255.255.192" },
+        { "key": "B", "text": "255.255.255.224" },
+        { "key": "C", "text": "255.255.255.240" },
+        { "key": "D", "text": "255.255.255.248" }
+      ],
+      "answer": ["B"],
+      "explanation": "需要 6 个子网，2^3 = 8 ≥ 6，因此需要借用 3 位主机位作为子网位，掩码长度为 24 + 3 = 27 位，即 255.255.255.224。此时剩余 5 位主机位，每个子网可用主机数为 2^5 - 2 = 30 台 ≥ 25 台，满足要求。",
+      "tag": "计算机网络",
+      "difficulty": "中等",
+      "source": "软考软件设计师真题"
+    },
+    {
+      "id": "rk-des-04",
+      "type": "single",
+      "stem": "在编译器工作流程中，词法分析阶段的输出结果是（ ）。",
+      "options": [
+        { "key": "A", "text": "抽象语法树（AST）" },
+        { "key": "B", "text": "记号流（Token 序列）" },
+        { "key": "C", "text": "三地址中间代码" },
+        { "key": "D", "text": "目标机器指令" }
+      ],
+      "answer": ["B"],
+      "explanation": "编译过程依次为：词法分析（源程序 → Token 记号流）→ 语法分析（Token → 语法树）→ 语义分析 → 中间代码生成 → 代码优化 → 目标代码生成。",
+      "tag": "编译原理",
+      "difficulty": "简单",
+      "source": "软考软件设计师真题"
+    },
+    {
+      "id": "rk-des-05",
+      "type": "single",
+      "stem": "在 TCP/IP 协议栈中，工作在传输层且提供无连接、不可靠、低开销数据报传输服务的协议是（ ）。",
+      "options": [
+        { "key": "A", "text": "TCP" },
+        { "key": "B", "text": "UDP" },
+        { "key": "C", "text": "ICMP" },
+        { "key": "D", "text": "ARP" }
+      ],
+      "answer": ["B"],
+      "explanation": "UDP（用户数据报协议）位于传输层，无连接、尽最大努力交付、开销小，适合实时音视频、DNS 查询等；TCP 是面向连接的可靠传输层协议；ICMP 和 ARP 属于网络层/链路相关辅助协议。",
+      "tag": "计算机网络",
+      "difficulty": "简单",
+      "source": "软考软件设计师真题"
+    },
+    {
+      "id": "rk-des-06",
+      "type": "single",
+      "stem": "已知某二叉树的前序遍历序列为 ABDECF，中序遍历序列为 DBEACF，则该二叉树的后序遍历序列为（ ）。",
+      "options": [
+        { "key": "A", "text": "DEBFCA" },
+        { "key": "B", "text": "DEBCFA" },
+        { "key": "C", "text": "EDBFCA" },
+        { "key": "D", "text": "DBEACF" }
+      ],
+      "answer": ["A"],
+      "explanation": "前序首字符 A 为根；由中序 DBE|A|CF 知左子树含 DBE，右子树含 CF。左子树前序 BDE、中序 DBE => B 为左子树根，D 为 B 左孩子，E 为 B 右孩子（后序 DEB）。右子树前序 CF、中序 CF => C 为右子树根，F 为 C 右孩子（后序 FC）。合并后序为 DEBFCA。",
+      "tag": "数据结构与算法",
+      "difficulty": "中等",
+      "source": "软考软件设计师真题"
+    },
+    {
+      "id": "rk-des-07",
+      "type": "single",
+      "stem": "在 SQL 查询语句中，用于对分组（GROUP BY）之后的聚合结果进行条件过滤的子句是（ ）。",
+      "options": [
+        { "key": "A", "text": "WHERE" },
+        { "key": "B", "text": "HAVING" },
+        { "key": "C", "text": "ORDER BY" },
+        { "key": "D", "text": "DISTINCT" }
+      ],
+      "answer": ["B"],
+      "explanation": "WHERE 在分组前过滤原始行，不能直接使用聚合函数（如 COUNT、SUM）；HAVING 在 GROUP BY 分组后对分组统计结果进行条件过滤。",
+      "tag": "数据库与SQL",
+      "difficulty": "简单",
+      "source": "软考软件设计师真题"
+    },
+    {
+      "id": "rk-des-08",
+      "type": "single",
+      "stem": "以下关于面向对象设计原则（SOLID）中“里氏替换原则（LSP）”的表述，正确的是（ ）。",
+      "options": [
+        { "key": "A", "text": "软件实体应对扩展开放，对修改关闭" },
+        { "key": "B", "text": "高层模块不应该依赖低层模块，二者都应依赖抽象" },
+        { "key": "C", "text": "所有引用基类的地方必须能透明地使用其子类的对象" },
+        { "key": "D", "text": "客户端不应该被迫依赖它不需要的接口" }
+      ],
+      "answer": ["C"],
+      "explanation": "A 是开闭原则（OCP），B 是依赖倒置原则（DIP），C 是里氏替换原则（LSP），D 是接口隔离原则（ISP）。",
+      "tag": "面向对象设计",
+      "difficulty": "简单",
+      "source": "软考软件设计师真题"
+    },
+    {
+      "id": "rk-des-09",
+      "type": "single",
+      "stem": "若一个栈的输入序列为 1, 2, 3, 4，则不可能得到的输出序列是（ ）。",
+      "options": [
+        { "key": "A", "text": "1, 2, 3, 4" },
+        { "key": "B", "text": "4, 3, 2, 1" },
+        { "key": "C", "text": "2, 4, 3, 1" },
+        { "key": "D", "text": "3, 1, 4, 2" }
+      ],
+      "answer": ["D"],
+      "explanation": "若 3 最先出栈，说明 1、2、3 均已按顺序入栈，此时栈内剩余元素自顶向下为 2、1，接下来不可能跳过 2 直接让 1 出栈，故 3, 1, 4, 2 不可能实现。",
+      "tag": "数据结构与算法",
+      "difficulty": "简单",
+      "source": "软考软件设计师真题"
+    },
+    {
+      "id": "rk-des-10",
+      "type": "single",
+      "stem": "在操作系统中，产生死锁的四个必要条件不包括（ ）。",
+      "options": [
+        { "key": "A", "text": "互斥条件" },
+        { "key": "B", "text": "占有并等待（请求与保持）" },
+        { "key": "C", "text": "可剥夺条件" },
+        { "key": "D", "text": "循环等待条件" }
+      ],
+      "answer": ["C"],
+      "explanation": "死锁的四个必要条件是：互斥、占有并等待（请求与保持）、不可剥夺（非抢占）、循环等待。C 项“可剥夺”恰恰是破坏死锁的手段，不是死锁条件。",
+      "tag": "操作系统",
+      "difficulty": "简单",
+      "source": "软考软件设计师真题"
+    },
+    {
+      "id": "rk-des-11",
+      "type": "single",
+      "stem": "以下关于 HTTP 协议状态码的含义，对应错误的是（ ）。",
+      "options": [
+        { "key": "A", "text": "301 — 永久重定向" },
+        { "key": "B", "text": "401 — 未经授权（需要身份验证）" },
+        { "key": "C", "text": "403 — 请求的资源不存在" },
+        { "key": "D", "text": "502 — 网关错误（Bad Gateway）" }
+      ],
+      "answer": ["C"],
+      "explanation": "403 Forbidden 表示服务器理解请求但拒绝执行（无权限访问）；请求的资源不存在对应的状态码是 404 Not Found。",
+      "tag": "计算机网络",
+      "difficulty": "简单",
+      "source": "软考软件设计师真题"
+    },
+    {
+      "id": "rk-des-12",
+      "type": "single",
+      "stem": "某程序模块间的耦合方式中，一个模块直接修改另一个模块的内部数据或控制流，这种耦合称为（ ），其耦合度最高，应极力避免。",
+      "options": [
+        { "key": "A", "text": "数据耦合" },
+        { "key": "B", "text": "标记耦合" },
+        { "key": "C", "text": "控制耦合" },
+        { "key": "D", "text": "内容耦合" }
+      ],
+      "answer": ["D"],
+      "explanation": "模块耦合度由低到高依次为：无直接耦合 < 数据耦合 < 标记耦合 < 控制耦合 < 外部耦合 < 公共耦合 < 内容耦合。内容耦合破坏了模块封装性，耦合度最高。",
+      "tag": "软件工程",
+      "difficulty": "简单",
+      "source": "软考软件设计师真题"
+    },
+    {
+      "id": "rk-des-13",
+      "type": "single",
+      "stem": "在白盒测试技术中，逻辑覆盖标准从弱到强的常见顺序中，要求“每个判定的每个分支至少执行一次”的是（ ）。",
+      "options": [
+        { "key": "A", "text": "语句覆盖" },
+        { "key": "B", "text": "判定覆盖（分支覆盖）" },
+        { "key": "C", "text": "条件覆盖" },
+        { "key": "D", "text": "路径覆盖" }
+      ],
+      "answer": ["B"],
+      "explanation": "语句覆盖要求每条可执行语句至少执行一次；判定覆盖（分支覆盖）要求每个判定的真、假分支至少各执行一次；条件覆盖要求每个判定中每个逻辑条件的可能取值至少满足一次。",
+      "tag": "软件测试",
+      "difficulty": "简单",
+      "source": "软考软件设计师真题"
+    },
+    {
+      "id": "rk-des-14",
+      "type": "single",
+      "stem": "在有向图中，若存在从顶点 u 到顶点 v 的路径，且要求输出一个序列使得对任意有向边 <u, v>，u 均排在 v 之前。实现该排序的算法称为（ ）。",
+      "options": [
+        { "key": "A", "text": "Dijkstra 最短路径算法" },
+        { "key": "B", "text": "Kruskal 最小生成树算法" },
+        { "key": "C", "text": "拓扑排序（Topological Sort）" },
+        { "key": "D", "text": "Floyd 全源最短路径算法" }
+      ],
+      "answer": ["C"],
+      "explanation": "拓扑排序针对有向无环图（DAG），将顶点排成线性序列，使得图中任意有向边 <u, v> 的起点 u 都出现在终点 v 之前，常用于任务依赖调度与课程先修排序。",
+      "tag": "数据结构与算法",
+      "difficulty": "简单",
+      "source": "软考软件设计师真题"
+    },
+    {
+      "id": "rk-des-15",
+      "type": "single",
+      "stem": "在计算机体系结构中，CPU 访问速度最快的存储介质是（ ）。",
+      "options": [
+        { "key": "A", "text": "主存（DRAM）" },
+        { "key": "B", "text": "高速缓存（Cache）" },
+        { "key": "C", "text": "通用寄存器（Register）" },
+        { "key": "D", "text": "固态硬盘（SSD）" }
+      ],
+      "answer": ["C"],
+      "explanation": "存储层次按速度从快到慢排列：CPU 内部寄存器 > L1/L2/L3 Cache > 主存（RAM） > 外存（SSD/HDD）。",
+      "tag": "计算机组成",
+      "difficulty": "简单",
+      "source": "软考软件设计师真题"
+    },
+    {
+      "id": "rk-des-16",
+      "type": "single",
+      "stem": "在正则表达式中，表示匹配零个或多个前面字符的元字符是（ ）。",
+      "options": [
+        { "key": "A", "text": "?" },
+        { "key": "B", "text": "+" },
+        { "key": "C", "text": "*" },
+        { "key": "D", "text": "^" }
+      ],
+      "answer": ["C"],
+      "explanation": "* 表示匹配前一个元素 0 次或多次；+ 表示 1 次或多次；? 表示 0 次或 1 次；^ 表示行首（或在字符集内表示取反）。",
+      "tag": "编译原理",
+      "difficulty": "简单",
+      "source": "软考软件设计师真题"
+    }
+  ]
+}

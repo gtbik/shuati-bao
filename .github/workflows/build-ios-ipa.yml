@@ -1,0 +1,79 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios:
+    name: Build Unsigned iOS IPA
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Sync latest web bundle and question banks into iOS project
+        run: |
+          node mobile/build-www.js
+          rm -rf mobile/ios/ShuatiBao/www
+          mkdir -p mobile/ios/ShuatiBao/www/css mobile/ios/ShuatiBao/www/js
+          cp mobile/www/index.html mobile/ios/ShuatiBao/www/
+          cp -R mobile/www/css/* mobile/ios/ShuatiBao/www/css/
+          cp mobile/www/js/mobile-bundle.js mobile/ios/ShuatiBao/www/js/
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build unsigned iOS Release app
+        run: |
+          xcodebuild \
+            -project mobile/ios/ShuatiBao.xcodeproj \
+            -scheme ShuatiBao \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build/ios \
+            ARCHS=arm64 \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            clean build
+
+      - name: Package .ipa (Payload/ShuatiBao.app)
+        run: |
+          APP_PATH="build/ios/Build/Products/Release-iphoneos/ShuatiBao.app"
+          test -d "$APP_PATH"
+          mkdir -p build/ipa/Payload
+          cp -R "$APP_PATH" build/ipa/Payload/
+          cd build/ipa
+          zip -qry ../../ShuatiBao-iOS-unsigned.ipa Payload
+          cd ../..
+          ls -lh ShuatiBao-iOS-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShuatiBao-iOS-IPA
+          path: ShuatiBao-iOS-unsigned.ipa
+          retention-days: 30
+
+      - name: Publish Release on version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ShuatiBao-iOS-unsigned.ipa
