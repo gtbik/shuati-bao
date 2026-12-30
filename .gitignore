@@ -5,4 +5,7 @@ build/
 刷题宝-android.apk
 *.idsig
 *.ipa
+*.exe
+desktop/windows/www/
+desktop/windows/*.syso
 mobile/android/*.keystore

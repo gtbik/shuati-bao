@@ -17,6 +17,16 @@ window.__onNativeNetResponse = function (id, ok, status, text, error) {
 };
 
 async function nativeFetchText(url) {
+  // 0. Windows Desktop (Go embedded local HTTP proxy, bypasses CORS natively)
+  if (window.__SHUATIBAO_WIN__) {
+    const resp = await fetch(`/__win_fetch?url=${encodeURIComponent(url)}`);
+    if (!resp.ok) {
+      const msg = await resp.text().catch(() => '');
+      throw new Error(msg || `网络请求失败 (${resp.status})`);
+    }
+    return resp.text();
+  }
+
   // 1. Android WebView JavascriptInterface (bypasses CORS natively)
   if (window.AndroidBridge && typeof window.AndroidBridge.fetchUrl === 'function') {
     const raw = window.AndroidBridge.fetchUrl(url);
@@ -52,7 +62,46 @@ async function nativeFetchText(url) {
   return resp.text();
 }
 
-// ---------- Local Storage ----------
+// ---------- Local Storage (with Windows disk persistence sync) ----------
+
+let winHydrated = false;
+let winHydratePromise = null;
+
+async function ensureWinHydrated() {
+  if (!window.__SHUATIBAO_WIN__ || winHydrated) return;
+  if (!winHydratePromise) {
+    winHydratePromise = fetch('/__win_store')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && typeof data === 'object') {
+          if (Array.isArray(data.customBanks)) {
+            localStorage.setItem(STORAGE_BANKS_KEY, JSON.stringify(data.customBanks));
+          }
+          if (data.userState && typeof data.userState === 'object') {
+            localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(data.userState));
+          }
+        }
+        winHydrated = true;
+      })
+      .catch(() => {
+        winHydrated = true;
+      });
+  }
+  await winHydratePromise;
+}
+
+function syncWinStore() {
+  if (!window.__SHUATIBAO_WIN__) return;
+  const payload = {
+    customBanks: loadCustomBanks(),
+    userState: loadUserState()
+  };
+  fetch('/__win_store', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).catch(() => {});
+}
 
 function loadCustomBanks() {
   try {
@@ -64,6 +113,7 @@ function loadCustomBanks() {
 
 function saveCustomBanks(list) {
   localStorage.setItem(STORAGE_BANKS_KEY, JSON.stringify(list));
+  syncWinStore();
 }
 
 function getAllFullBanks() {
@@ -94,6 +144,7 @@ function loadUserState() {
 
 function saveUserState(state) {
   localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(state));
+  syncWinStore();
   return state;
 }
 
@@ -358,6 +409,7 @@ async function searchOpenTdb(keyword) {
 
 export const api = {
   async getBanks() {
+    await ensureWinHydrated();
     const banks = getAllFullBanks().map((b) => ({
       id: b.id,
       title: b.title,
@@ -479,6 +531,7 @@ export const api = {
   },
 
   async getState() {
+    await ensureWinHydrated();
     return { state: loadUserState() };
   },
 

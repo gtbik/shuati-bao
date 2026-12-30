@@ -1,0 +1,76 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "desktop/windows/**"
+      - "mobile/**"
+      - "public/**"
+      - "data/**"
+      - ".github/workflows/build-windows-exe.yml"
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Standalone Windows x64 EXE
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+
+      - name: Build latest standalone frontend & question bank bundle
+        run: |
+          node mobile/build-www.js
+          rm -rf desktop/windows/www
+          mkdir -p desktop/windows/www/css desktop/windows/www/js
+          cp mobile/www/index.html desktop/windows/www/
+          cp -R mobile/www/css/* desktop/windows/www/css/
+          cp mobile/www/js/mobile-bundle.js desktop/windows/www/js/
+
+      - name: Embed Windows ICO, HiDPI manifest, and version metadata
+        working-directory: desktop/windows
+        run: |
+          go install github.com/tc-hib/go-winres@latest
+          go-winres make --arch amd64 --in winres/winres.json --out rsrc
+
+      - name: Resolve Go dependencies and build standalone Windows x64 EXE
+        working-directory: desktop/windows
+        run: |
+          go mod tidy
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build \
+            -ldflags="-H=windowsgui -s -w" \
+            -o ../../ShuatiBao-Windows-x64.exe .
+          ls -lh ../../ShuatiBao-Windows-x64.exe
+          file ../../ShuatiBao-Windows-x64.exe
+
+      - name: Upload Windows EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShuatiBao-Windows-EXE
+          path: ShuatiBao-Windows-x64.exe
+          retention-days: 30
+
+      - name: Publish Release on version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ShuatiBao-Windows-x64.exe
