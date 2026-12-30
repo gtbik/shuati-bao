@@ -2,7 +2,7 @@
   "RT_GROUP_ICON": {
     "#1": {
       "0000": [
-        "../../../mobile/ios/ShuatiBao/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
+        "icon256.png"
       ]
     }
   },
